@@ -1,0 +1,54 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-worldbank-countries"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "World Bank country metadata subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-worldbank-countries"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "worldbank.country/list",
+  "worldbank.country/get",
+  "worldbank.country/schema",
+  "health/check",
+]
+subject_kinds = ["worldbank.country"]
+
+[[env]]
+key = "WORLDBANK_COUNTRIES_API_URL"
+description = "Optional World Bank API base URL. Defaults to https://api.worldbank.org/v2."
+required = false
+
+[[env]]
+key = "WORLDBANK_COUNTRIES_REGION"
+description = "Optional region filter by id, iso2code, or exact region name."
+required = false
+
+[[env]]
+key = "WORLDBANK_COUNTRIES_INCOME_LEVEL"
+description = "Optional income-level filter by id, iso2code, or exact income-level name."
+required = false
+
+[[env]]
+key = "WORLDBANK_COUNTRIES_LENDING_TYPE"
+description = "Optional lending-type filter by id, iso2code, or exact lending-type name."
+required = false
+
+[[env]]
+key = "WORLDBANK_COUNTRIES_LOCAL_QUERY"
+description = "Optional local text query applied to countries after fetch."
+required = false
+
+[[env]]
+key = "WORLDBANK_COUNTRIES_LIMIT"
+description = "Optional maximum country count from 1 to 1000. Defaults to 100."
+required = false
